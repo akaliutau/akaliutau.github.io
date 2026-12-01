@@ -177,6 +177,11 @@ ninja.data = [{
           description: "Adaptive AI ANC system",
           section: "Projects",handler: () => {
               window.location.href = "/projects/quietplace/";
+            },},{id: "projects-semantic-audit-a-paired-audit-of-epistemic-drift-in-llm-rewrites",
+          title: 'Semantic Audit: A paired audit of epistemic drift in LLM rewrites',
+          description: "A research on how models silently erode exact meaning",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/semantic/";
             },},{id: "projects-stillemap",
           title: 'StilleMap',
           description: "Can we see the noise? Digital twin to study and fight the urban noise.",
