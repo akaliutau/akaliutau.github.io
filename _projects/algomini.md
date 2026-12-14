@@ -7,7 +7,7 @@ importance: 6
 category: fun
 ---
 
-Algomini - ALOGrithmic MINImization
+Algomini - ALGOrithmic MINImization
 
 [GitHub repository](https://github.com/akaliutau/algomini)
 
