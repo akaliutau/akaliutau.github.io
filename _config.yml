@@ -128,7 +128,7 @@ external_sources:
       - url: https://www.lesswrong.com/posts/qYKLRLbwygF8vCu2r/lean-is-the-true-winner-in-the-millennium-prize-saga
         published_date: 2026-12-14
         title: "Lean is the True Winner in the Millennium Prize Saga"
-        description: "Optional short summary for the blog card."
+        description: "lean impact"
   - name: medium.com
     rss_url: https://medium.com/@aliaksei.kaliutau/feed
 
