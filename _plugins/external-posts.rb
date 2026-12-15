@@ -70,9 +70,35 @@ module ExternalPosts
       src['posts'].each do |post|
         puts "...fetching #{post['url']}"
         content = fetch_content_from_url(post['url'])
+
+        # Guard against Vercel / bot security checkpoints
+        if blocked_response?(content[:title], content[:content])
+          content[:title] = ''
+          content[:summary] = ''
+          content[:content] = ''
+        end
+
+        # Apply manual overrides from _config.yml when provided
+        content[:title] = post['title'] if post['title'] && !post['title'].to_s.strip.empty?
+        override_desc = post['description'] || post['summary']
+        content[:summary] = override_desc if override_desc && !override_desc.to_s.strip.empty?
+        content[:content] = post['content'] if post['content'] && !post['content'].to_s.strip.empty?
+
+        # Fallback title from URL slug if still blank
+        if content[:title].to_s.strip.empty?
+          content[:title] = post['url'].split('/').last.tr('-', ' ').capitalize
+        end
+
         content[:published] = parse_published_date(post['published_date'])
         create_document(site, src['name'], post['url'], content)
       end
+    end
+
+    def blocked_response?(title, body)
+      combined = "#{title} #{body}"
+      combined.include?('Vercel Security Checkpoint') ||
+        combined.include?('Just a moment...') ||
+        combined.include?('Attention Required! | Cloudflare')
     end
 
     def parse_published_date(published_date)
@@ -90,7 +116,7 @@ module ExternalPosts
       html = HTTParty.get(url).body
       parsed_html = Nokogiri::HTML(html)
 
-      title = parsed_html.at('head title')&.text.strip || ''
+      title = parsed_html.at('head title')&.text&.strip || ''
       description = parsed_html.at('head meta[name="description"]')&.attr('content')
       description ||= parsed_html.at('head meta[name="og:description"]')&.attr('content')
       description ||= parsed_html.at('head meta[property="og:description"]')&.attr('content')
@@ -102,9 +128,7 @@ module ExternalPosts
         title: title,
         content: body_content,
         summary: description
-        # Note: The published date is now added in the fetch_from_urls method.
       }
     end
-
   end
 end
