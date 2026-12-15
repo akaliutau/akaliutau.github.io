@@ -123,8 +123,13 @@ disqus_shortname: akaliutau # put your disqus shortname
 # If you have blog posts published on medium.com or other external sources,
 # you can display them in your blog by adding a link to the RSS feed.
 external_sources:
+  - name: LessWrong Blog
+    posts:
+      - url: https://www.lesswrong.com/posts/qYKLRLbwygF8vCu2r/lean-is-the-true-winner-in-the-millennium-prize-saga
+        published_date: 2026-12-14
   - name: medium.com
     rss_url: https://medium.com/@aliaksei.kaliutau/feed
+    
 #  - name: Google Blog
 #    posts:
 #      - url: https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/
